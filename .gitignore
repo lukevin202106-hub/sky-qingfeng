@@ -1,0 +1,8 @@
+# Local planning boards (never commit)
+boards/
+
+# Original raw photos (keep local only)
+IMG_*
+
+# macOS metadata
+.DS_Store
