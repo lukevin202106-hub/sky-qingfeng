@@ -637,6 +637,31 @@
       color: var(--text-muted);
     }
 
+    /* Notice /雷點區 Pills */
+    .notice-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .notice-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+      background: rgba(181, 206, 255, 0.10);
+      border: 1px solid rgba(181, 206, 255, 0.24);
+    }
+
+    .notice-pill.avoid {
+      background: rgba(242, 178, 212, 0.12);
+      border-color: rgba(242, 178, 212, 0.34);
+      color: #ffecf5;
+    }
+
     /* 2-Column Moments Gallery */
     .moments-grid {
       display: grid;
@@ -1136,6 +1161,35 @@
         <span class="game-pill">Minecraft</span>
       </div>
       <p class="games-note">熟了之後有興趣的話，也可以換個世界一起玩 ✦</p>
+    </section>
+
+    <!-- 5.5 Notice / 雷點區 Card -->
+    <section class="glass-card reveal" aria-labelledby="heading-notice">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 class="section-en" id="heading-notice">Notice</h2>
+          <span class="section-zh">雷點區</span>
+        </div>
+        <span class="section-mark" aria-hidden="true">✦</span>
+      </div>
+
+      <div class="notice-groups">
+        <div>
+          <p class="sub-heading">可能雷你</p>
+          <div class="game-pills" aria-label="可能雷你項目">
+            <span class="notice-pill">表情符號</span>
+            <span class="notice-pill">不一定秒回</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="sub-heading">會雷到我</p>
+          <div class="game-pills" aria-label="會雷到我項目">
+            <span class="notice-pill avoid">黃腔</span>
+            <span class="notice-pill avoid">髒話</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 6. Moments 2-Column Gallery -->
