@@ -335,19 +335,29 @@
       aspect-ratio: 3 / 4;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(218, 228, 255, 0.22);
+      border: 1px solid rgba(218, 228, 255, 0.24);
       background: rgba(12, 16, 36, 0.6);
       padding: 0;
-      cursor: zoom-in;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y;
       box-shadow: 0 10px 26px rgba(4, 7, 22, 0.42);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .portrait-btn:hover,
     .portrait-btn:focus-visible {
-      transform: translateY(-2px);
       border-color: var(--glass-border-hover);
       outline: none;
+    }
+
+    .portrait-btn.is-revealing {
+      transform: scale(1.02);
+      border-color: rgba(226, 206, 255, 0.5);
+      box-shadow: 0 14px 32px rgba(4, 7, 22, 0.56);
     }
 
     .portrait-btn img {
@@ -356,28 +366,53 @@
       object-fit: cover;
       object-position: center 22%;
       display: block;
-      transition: transform 0.45s ease;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+      filter: blur(10px) brightness(0.92);
+      transform: scale(1.06);
+      transition: filter 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: filter, transform;
     }
 
-    .portrait-btn:hover img {
-      transform: scale(1.04);
+    .portrait-btn.is-revealing img {
+      filter: blur(0px) brightness(1);
+      transform: scale(1);
     }
 
-    .portrait-badge {
+    .portrait-hint {
       position: absolute;
-      right: 6px;
-      bottom: 6px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: rgba(12, 17, 40, 0.44);
-      border: 1px solid rgba(226, 234, 255, 0.22);
-      color: rgba(240, 244, 255, 0.78);
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      background: radial-gradient(circle, rgba(10, 14, 36, 0.22) 0%, rgba(10, 14, 36, 0.36) 100%);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .portrait-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: #f4f7ff;
+      background: rgba(11, 16, 40, 0.62);
+      border: 1px solid rgba(226, 234, 255, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(4, 7, 22, 0.36);
+      white-space: nowrap;
+    }
+
+    .portrait-btn.is-revealing .portrait-hint {
+      opacity: 0;
+      transform: scale(0.94);
     }
 
     .profile-list {
@@ -920,7 +955,7 @@
       html { scroll-behavior: auto; }
       .star { animation: none; opacity: 0.45; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .avatar-btn, .portrait-btn, .banner-card, .moment-tile, .lightbox, .lightbox-img {
+      .avatar-btn, .portrait-btn, .portrait-btn img, .portrait-hint, .banner-card, .moment-tile, .lightbox, .lightbox-img {
         transition: none;
         animation: none;
       }
@@ -978,12 +1013,14 @@
         <button
           type="button"
           class="portrait-btn"
-          data-lightbox-src="assets/about-me.webp"
-          data-lightbox-caption="清風本人 ✦"
-          aria-label="放大檢視本人照"
+          id="portraitHold"
+          aria-label="按住查看清風本人照，放開恢復模糊"
+          aria-pressed="false"
         >
-          <img src="assets/about-me.webp" alt="清風的對鏡照" loading="eager" decoding="async" />
-          <span class="portrait-badge" aria-hidden="true">＋</span>
+          <img src="assets/about-me.webp" alt="清風的對鏡照（按住查看）" loading="eager" decoding="async" draggable="false" />
+          <span class="portrait-hint" aria-hidden="true">
+            <span class="portrait-hint-pill">✦ 按住查看</span>
+          </span>
         </button>
 
         <ul class="profile-list">
@@ -1007,7 +1044,7 @@
       </div>
 
       <p class="about-note">
-        有空就會上線陪你玩，看到我在線上歡迎直接 TP 過來，不用客氣 ✧
+        有空就會上線陪你玩，看到我在線上直接 TP 過來就好 ✧
       </p>
     </section>
 
@@ -1248,6 +1285,50 @@
 
         window.addEventListener("scroll", revealVisible, { passive: true });
         window.addEventListener("resize", revealVisible, { passive: true });
+      }
+
+      // 2.5 Press-and-Hold Reveal for Personal Portrait (blur when released)
+      const portraitHold = document.getElementById("portraitHold");
+      if (portraitHold) {
+        function showPortrait() {
+          portraitHold.classList.add("is-revealing");
+          portraitHold.setAttribute("aria-pressed", "true");
+        }
+        function hidePortrait() {
+          if (!portraitHold.classList.contains("is-revealing")) return;
+          portraitHold.classList.remove("is-revealing");
+          portraitHold.setAttribute("aria-pressed", "false");
+        }
+
+        portraitHold.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          showPortrait();
+        });
+        portraitHold.addEventListener("pointerup", hidePortrait);
+        portraitHold.addEventListener("pointercancel", hidePortrait);
+        portraitHold.addEventListener("pointerleave", hidePortrait);
+        portraitHold.addEventListener("touchstart", showPortrait, { passive: true });
+        portraitHold.addEventListener("touchend", hidePortrait, { passive: true });
+        portraitHold.addEventListener("touchcancel", hidePortrait, { passive: true });
+        portraitHold.addEventListener("contextmenu", (e) => e.preventDefault());
+        portraitHold.addEventListener("dragstart", (e) => e.preventDefault());
+        portraitHold.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            showPortrait();
+          }
+        });
+        portraitHold.addEventListener("keyup", (e) => {
+          if (e.key === " " || e.key === "Enter") hidePortrait();
+        });
+        portraitHold.addEventListener("blur", hidePortrait);
+
+        window.addEventListener("pointerup", hidePortrait, { passive: true });
+        window.addEventListener("pointercancel", hidePortrait, { passive: true });
+        window.addEventListener("blur", hidePortrait);
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) hidePortrait();
+        });
       }
 
       // 3. Lightbox Gallery with Keyboard & Touch Swipe Support
