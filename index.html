@@ -270,6 +270,53 @@
       color: #f4e8ff;
     }
 
+    /* Hero Circular Social Icon */
+    .hero-social {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .social-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #f4f7ff;
+      text-decoration: none;
+      background: linear-gradient(145deg, rgba(28, 34, 78, 0.72), rgba(14, 20, 48, 0.68));
+      border: 1px solid rgba(226, 206, 255, 0.34);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 8px 22px rgba(5, 9, 28, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease,
+                  background 0.25s ease;
+    }
+
+    .social-icon-btn:hover,
+    .social-icon-btn:focus-visible {
+      transform: translateY(-2px) scale(1.05);
+      border-color: rgba(235, 198, 250, 0.68);
+      background: linear-gradient(145deg, rgba(52, 42, 98, 0.78), rgba(22, 28, 66, 0.78));
+      box-shadow:
+        0 10px 26px rgba(5, 9, 28, 0.54),
+        0 0 18px rgba(217, 188, 240, 0.26);
+      outline: none;
+    }
+
+    .social-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
     /* Frosted Glass Cards */
     .glass-card {
       position: relative;
@@ -750,6 +797,58 @@
       color: var(--accent-lavender);
     }
 
+    .contact-social {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .contact-ig-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: #f4f7ff;
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(44, 42, 92, 0.68), rgba(22, 28, 64, 0.72));
+      border: 1px solid rgba(226, 206, 255, 0.34);
+      box-shadow:
+        0 8px 22px rgba(5, 9, 28, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease,
+                  background 0.25s ease;
+    }
+
+    .contact-ig-btn:hover,
+    .contact-ig-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(235, 198, 250, 0.65);
+      background: linear-gradient(135deg, rgba(64, 52, 114, 0.78), rgba(28, 36, 82, 0.80));
+      box-shadow:
+        0 10px 26px rgba(5, 9, 28, 0.46),
+        0 0 18px rgba(217, 188, 240, 0.24);
+      outline: none;
+    }
+
+    .contact-ig-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .contact-ig-arrow {
+      font-size: 0.8rem;
+      color: var(--accent-lavender);
+      opacity: 0.85;
+    }
+
     /* Bottom Breathing Window to Reveal Little Prince & Flower Hilltop */
     .starlight-window {
       min-height: 240px;
@@ -980,7 +1079,7 @@
       html { scroll-behavior: auto; }
       .star { animation: none; opacity: 0.45; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .avatar-btn, .portrait-btn, .portrait-btn img, .portrait-hint, .banner-card, .moment-tile, .lightbox, .lightbox-img {
+      .avatar-btn, .portrait-btn, .portrait-btn img, .portrait-hint, .social-icon-btn, .contact-ig-btn, .banner-card, .moment-tile, .lightbox, .lightbox-img {
         transition: none;
         animation: none;
       }
@@ -1021,6 +1120,23 @@
         <span class="tag-pill">he / him</span>
         <span class="tag-pill">平日晚上出沒</span>
         <span class="tag-pill accent">可帶暴風眼 ✦</span>
+      </div>
+
+      <div class="hero-social">
+        <a
+          class="social-icon-btn"
+          href="https://www.instagram.com/lu_ben0811/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="前往清風的 Instagram"
+          title="Instagram"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.2" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.4" cy="6.6" r="1.05" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
       </div>
     </header>
 
@@ -1239,8 +1355,28 @@
       <p class="contact-copy">
         謝謝你耐心看到這裡 ☁️<br />
         如果覺得我們磁場合得來，<br />
-        歡迎回到 <span class="contact-highlight">FB 社團貼文留言或直接私訊</span> 換好友碼。
+        歡迎回 <span class="contact-highlight">FB 社團留言／私訊</span>，<br />
+        或點下方 IG 找我換好友碼。
       </p>
+
+      <div class="contact-social">
+        <a
+          class="contact-ig-btn"
+          href="https://www.instagram.com/lu_ben0811/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="前往清風的 Instagram"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.2" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.4" cy="6.6" r="1.05" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Instagram</span>
+          <span class="contact-ig-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
       <p class="contact-sign">期待在雲端遇見你 ✦</p>
     </section>
 
